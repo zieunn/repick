@@ -1,16 +1,44 @@
-# React + Vite
+# 프로젝트 제목: RE:PICK - 창업 역경매 플랫폼
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## 📌 개요
+창업자가 필요한 물품을 등록하면 여러 공급사가 경쟁적으로 견적을 제시하는 역경매 방식의 창업 지원 플랫폼입니다. 발품 대신 클릭 한 번으로 최적의 가격과 조건을 찾을 수 있습니다.
 
-Currently, two official plugins are available:
+## ⚙️ 주요 기능
+- **역경매 견적 요청**: 업종/품목 선택 후 여러 공급사로부터 견적 수신
+- **견적 비교**: 가격, 배송기간, 평점을 한눈에 비교 (카드뷰/테이블뷰)
+- **공급사 평가**: 실제 거래 후기 및 별점 확인
+- **실시간 채팅**: 공급사와 1:1 문의 및 협상
+- **품목 검색**: 자동완성 기능으로 빠른 품목 찾기
+- **마이페이지**: 거래 내역 및 프로필 관리
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## 🛠 기술 스택
+- **Frontend**: React 18, JavaScript (ES6+)
+- **UI**: Lucide React (아이콘), Inline CSS
+- **데이터 저장**: localStorage
+- **배포**: Vercel / Netlify
 
-## React Compiler
+## 🚀 실행 방법
+1. 저장소 클론
+```bash
+   git clone https://github.com/your-username/repick-biz.git
+   cd repick-biz
+```
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+2. 의존성 설치
+```bash
+   npm install
+```
 
-## Expanding the ESLint configuration
+3. 개발 서버 실행
+```bash
+   npm start
+```
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+4. 브라우저에서 `http://localhost:3000` 열기
+
+## 📱 화면 구성
+- **홈**: 업종 선택, 카테고리 탐색, 빠른 견적 요청
+- **견적 관리**: 받은 견적 목록 및 상세 정보
+- **역경매 요청**: 품목, 예산, 오픈일 등 입력
+- **마이페이지**: 프로필 및 거래 내역
+

@@ -1,15 +1,17 @@
 import React, { useState } from 'react';
-import { User, Award, TrendingUp, Package, Settings, Bell, CreditCard, HelpCircle, LogOut, ChevronRight, CheckCircle, Clock, DollarSign, ShoppingBag, FileText, Star, Phone, Mail, MapPin } from 'lucide-react';
+import { User, Award, TrendingUp, Package, Settings, Bell, CreditCard, HelpCircle, LogOut, ChevronRight, CheckCircle, Clock, DollarSign, ShoppingBag, FileText, Star, Phone, Mail, MapPin, Target, Share2, Briefcase } from 'lucide-react';
+import Portfolio from './Portfolio';  // ← Portfolio import 추가
 
 export default function MyPage({ quotes = [], onBack }) {
   const [showSettings, setShowSettings] = useState(false);
   const [showProfile, setShowProfile] = useState(false);
+  const [showPortfolio, setShowPortfolio] = useState(false);  // ← 포트폴리오 상태 추가
   
   // 통계 계산
   const stats = {
     totalQuotes: quotes.length,
     inProgress: quotes.filter(q => q.status === 'accepted').length,
-    completed: 0, // 추후 구현
+    completed: 0,
     totalAmount: quotes.reduce((sum, q) => sum + q.price, 0)
   };
 
@@ -39,11 +41,21 @@ export default function MyPage({ quotes = [], onBack }) {
     budget: '2000만원'
   });
 
+  // 예산 계산 (포트폴리오용)
+  const budget = 25000000; // 2500만원
+  const totalSpent = quotes.filter(q => q.status === 'accepted').reduce((sum, q) => sum + q.price, 0);
+  const budgetProgress = (totalSpent / budget) * 100;
+
   const formatPrice = (price) => {
     return Math.round(price / 10000) + '만원';
   };
 
-  // 설정 화면
+  // ============ 포트폴리오 화면 ============
+  if (showPortfolio) {
+    return <Portfolio quotes={quotes} onBack={() => setShowPortfolio(false)} />;
+  }
+
+  // ============ 설정 화면 ============
   if (showSettings) {
     return (
       <div style={{ minHeight: '100vh', backgroundColor: '#F8F9FA', paddingBottom: '80px' }}>
@@ -125,7 +137,7 @@ export default function MyPage({ quotes = [], onBack }) {
     );
   }
 
-  // 프로필 수정 화면
+  // ============ 프로필 수정 화면 ============
   if (showProfile) {
     return (
       <div style={{ minHeight: '100vh', backgroundColor: '#F8F9FA', paddingBottom: '80px' }}>
@@ -180,7 +192,7 @@ export default function MyPage({ quotes = [], onBack }) {
     );
   }
 
-  // 메인 마이페이지
+  // ============ 메인 마이페이지 ============
   return (
     <div style={{ minHeight: '100vh', backgroundColor: '#F8F9FA', paddingBottom: '80px' }}>
       {/* 헤더 */}
@@ -260,6 +272,54 @@ export default function MyPage({ quotes = [], onBack }) {
           </div>
         </div>
 
+        <div style={{ marginBottom: '16px' }}>
+          <button
+            onClick={() => setShowPortfolio(true)}
+            style={{ 
+              width: '100%',
+              background: 'linear-gradient(135deg, #57c1de 0%, #3b9fc4 100%)',
+              color: 'white',
+              border: 'none',
+              borderRadius: '16px',
+              padding: '20px',
+              fontSize: '16px',
+              fontWeight: '700',
+              cursor: 'pointer',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              boxShadow: '0 10px 25px rgba(87, 193, 222, 0.35)',
+              transition: 'all 0.3s ease',
+              position: 'relative',
+              overflow: 'hidden'
+            }}
+            onMouseEnter={(e) => {
+              e.currentTarget.style.transform = 'translateY(-3px)';
+              e.currentTarget.style.boxShadow = '0 15px 35px rgba(87, 193, 222, 0.45)';
+            }}
+            onMouseLeave={(e) => {
+              e.currentTarget.style.transform = 'translateY(0)';
+              e.currentTarget.style.boxShadow = '0 10px 25px rgba(87, 193, 222, 0.35)';
+            }}
+          >
+            <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+              <div style={{ 
+                width: '40px', 
+                height: '40px', 
+                backgroundColor: 'rgba(255,255,255,0.2)', 
+                borderRadius: '10px', 
+                display: 'flex', 
+                alignItems: 'center', 
+                justifyContent: 'center' 
+              }}>
+                <Briefcase size={22} />
+              </div>
+              <span>내 창업 포트폴리오 보기</span>
+            </div>
+            <ChevronRight size={24} />
+          </button>
+        </div>
+
         {/* 통계 */}
         <div style={{ backgroundColor: 'white', borderRadius: '16px', padding: '24px', marginBottom: '16px', border: '1px solid #E5E7EB' }}>
           <div style={{ fontSize: '16px', fontWeight: '700', marginBottom: '16px' }}>거래 통계</div>
@@ -285,6 +345,9 @@ export default function MyPage({ quotes = [], onBack }) {
             })}
           </div>
         </div>
+
+        
+
 
         {/* 최근 거래 */}
         {quotes.length > 0 && (
